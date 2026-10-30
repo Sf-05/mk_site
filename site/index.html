@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Паттерны проектирования</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .section { margin-bottom: 40px; padding: 15px; border: 1px solid #ccc; border-radius: 8px; }
+        .book-item { cursor: pointer; padding: 5px; }
+        .book-item:hover { background-color: #f0f0f0; }
+        .log { background: #f4f4f4; padding: 10px; font-family: monospace; max-height: 150px; overflow-y: auto; }
+    </style>
+</head>
+<body>
+    <h1>Демонстрация паттернов проектирования</h1>
+
+    <!-- 1. OBSERVER -->
+    <div class="section" id="observer-section">
+        <h2>1. Наблюдатель (Observer)</h2>
+        <p>Паттерн создаёт механизм подписки, позволяющий одним объектам следить и реагировать на события, происходящие в других объектах, без жёсткой связи между ними.</p>
+        <div style="display: flex; gap: 20px;">
+            <div>
+                <h3>Список книг</h3>
+                <ul id="obs-book-list"></ul>
+            </div>
+            <div>
+                <h3>Карточка книги</h3>
+                <div id="obs-book-card">Выберите книгу</div>
+                <h3>Счётчик просмотров: <span id="obs-view-count">0</span></h3>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. STRATEGY -->
+    <div class="section" id="strategy-section">
+        <h2>2. Стратегия (Strategy)</h2>
+        <p>Паттерн определяет семейство алгоритмов, инкапсулирует каждый из них и делает их взаимозаменяемыми. Позволяет заменять алгоритм прямо во время выполнения.</p>
+        <select id="strat-sort-select">
+            <option value="year">По году издания</option>
+            <option value="rating">По рейтингу</option>
+            <option value="title">По названию</option>
+        </select>
+        <ul id="strat-book-list"></ul>
+    </div>
+
+    <!-- 3. COMMAND -->
+    <div class="section" id="command-section">
+        <h2>3. Команда (Command)</h2>
+        <p>Паттерн превращает запросы в объекты, позволяя передавать их как аргументы, ставить в очередь, логировать и поддерживать отмену операций.</p>
+        <input type="text" id="cmd-new-title" placeholder="Название книги">
+        <button id="cmd-add-btn">Добавить</button>
+        <button id="cmd-remove-btn">Удалить последнюю</button>
+        <button id="cmd-undo-btn">Отменить</button>
+        <div class="log" id="cmd-log"></div>
+    </div>
+
+    <!-- 4. SINGLETON -->
+    <div class="section" id="singleton-section">
+        <h2>4. Одиночка (Singleton)</h2>
+        <p>Паттерн гарантирует, что класс имеет только один экземпляр, и предоставляет к нему глобальную точку доступа.</p>
+        <p>Проверка: <span id="sing-check"></span></p>
+        <div class="log" id="sing-log"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
