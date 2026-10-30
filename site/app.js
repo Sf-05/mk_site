@@ -1,6 +1,4 @@
-// ============================================
 // ГЛОБАЛЬНЫЕ ПЕРЕМЕННЫЕ И ЗАГРУЗКА ДАННЫХ
-// ============================================
 
 let booksData = [];
 
@@ -14,9 +12,7 @@ fetch('data.json')
     .catch(err => console.error("Ошибка загрузки data.json:", err));
 
 
-// ============================================
 // 1. SINGLETON (Одиночка)
-// ============================================
 
 class Logger {
     constructor() {
@@ -58,9 +54,7 @@ document.getElementById('sing-check').innerText =
 logger1.log("Экземпляр Logger создан и проверен.");
 
 
-// ============================================
 // 2. OBSERVER (Наблюдатель)
-// ============================================
 
 class Subject {
     constructor() {
@@ -124,9 +118,7 @@ function initObserver() {
         li.className = 'book-item';
         li.innerText = book.title;
         li.addEventListener('click', () => {
-            // ВАЖНО: обработчик НЕ обращается к DOM напрямую!
-            // Он только меняет состояние, а подписчики сами обновляют UI
-            bookSubject.setState({
+                bookSubject.setState({
                 selectedBook: book,
                 viewCount: bookSubject.state.viewCount + 1
             });
@@ -136,9 +128,7 @@ function initObserver() {
 }
 
 
-// ============================================
 // 3. STRATEGY (Стратегия)
-// ============================================
 
 // Конкретные стратегии (алгоритмы сортировки)
 const sortStrategies = {
@@ -159,7 +149,6 @@ class SortContext {
 
     execute(data) {
         // Создаём копию массива, чтобы не мутировать исходные данные
-        // ВАЖНО: здесь НЕТ if, просто вызов this.strategy
         return [...data].sort(this.strategy);
     }
 }
@@ -191,9 +180,7 @@ function initStrategy() {
 }
 
 
-// ============================================
 // 4. COMMAND (Команда)
-// ============================================
 
 class CommandManager {
     constructor() {
@@ -290,9 +277,7 @@ function renderAllLists() {
 }
 
 
-// ============================================
 // ИНИЦИАЛИЗАЦИЯ ПРИЛОЖЕНИЯ
-// ============================================
 
 function initApp() {
     initObserver();
